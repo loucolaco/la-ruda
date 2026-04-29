@@ -63,6 +63,539 @@
         .lang-btn { background: none; border: none; font-family: 'Outfit'; font-weight: 700; cursor: pointer; color: var(--secondary); opacity: 0.4; font-size: 0.7rem; }
         .lang-btn.active { opacity: 1; color: var(--primary); }
 
+        /* Icon Menu Mobile */
+        .mobile-menu-icon {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .mobile-menu-icon span {
+            width: 25px;
+            height: 3px;
+            background: var(--secondary);
+            transition: 0.3s;
+        }
+
+        /* --- HERO --- */
+        .hero { 
+            height: 100vh; 
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            color: var(--white);
+        }
+        #hero-video {
+            position: absolute;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(42, 26, 23, 0.4); 
+            z-index: 0;
+        }
+        .hero-inner { position: relative; z-index: 1; max-width: 900px; padding: 0 20px; }
+        .hero h1 { 
+            font-family: 'DM Serif Display', serif; 
+            font-size: clamp(3.5rem, 10vw, 7rem); 
+            line-height: 0.9;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        /* --- MENU LAYOUT --- */
+        .menu-container { max-width: 1100px; margin: 0 auto; padding: 100px 20px; }
+        .menu-header { text-align: center; margin-bottom: 60px; }
+        .menu-header h2 { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: var(--primary); text-transform: uppercase; }
+        
+        .menu-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        .tab-btn {
+            background: none; border: 1px solid var(--secondary); padding: 10px 20px;
+            font-family: 'Outfit'; font-weight: 700; text-transform: uppercase;
+            font-size: 0.75rem; color: var(--secondary); cursor: pointer; transition: 0.3s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .cat-content { display: none; animation: softIn 0.5s ease; }
+        .cat-content.active { display: block; }
+
+        .menu-section {
+            margin-top: 40px; border-top: 1px solid rgba(232, 78, 38, 0.3);
+            padding-top: 40px; display: grid; grid-template-columns: 200px 1fr; gap: 40px;
+        }
+        .section-label { font-weight: 900; font-size: 0.9rem; letter-spacing: 3px; color: var(--primary); text-transform: uppercase; }
+        .item-list { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .item-top { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--secondary); padding-bottom: 5px; }
+        .item-name { font-weight: 700; text-transform: uppercase; font-size: 0.95rem; }
+        .item-price { font-family: 'DM Serif Display', serif; color: var(--primary); font-size: 1.1rem; }
+        .item-desc { font-size: 0.85rem; font-weight: 400; opacity: 0.8; margin-top: 8px; font-style: italic; color: var(--secondary); }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px; margin-top: 40px;
+        }
+        .gallery-item {
+            width: 100%; height: 350px; background: var(--secondary);
+            box-shadow: 10px 10px 0 var(--primary); overflow: hidden;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: var(--secondary);
+            color: var(--bg-cream);
+            padding: 80px 50px 40px;
+            margin-top: 100px;
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+        }
+        .footer-logo img { height: 80px; margin-bottom: 20px; }
+        .footer-title { 
+            font-family: 'DM Serif Display', serif; 
+            font-size: 1.5rem; 
+            color: var(--primary); 
+            margin-bottom: 20px; 
+            text-transform: uppercase;
+        }
+        .footer-link {
+            color: var(--bg-cream);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+        .footer-link:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 60px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid rgba(242, 233, 217, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        .page-section { display: none; min-height: 100vh; animation: softIn 1s ease; }
+        .page-section.active { display: block; }
+        @keyframes softIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 850px) {
+            .navbar { padding: 15px 25px; }
+            .mobile-menu-icon { display: flex; }
+            .nav-links { 
+                display: none; 
+                flex-direction: column; 
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background: var(--bg-cream);
+                padding: 40px 20px;
+                gap: 25px;
+                text-align: center;
+                border-bottom: 2px solid var(--primary);
+            }
+            .nav-links.active { display: flex; }
+            .menu-section { grid-template-columns: 1fr; }
+            .item-list { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .lang-switch { border: none; padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container" onclick="showPage('home')">
+            <img src="laruda-logo.jpg" alt="La Ruda Logo">
+        </div>
+        <div class="nav-right">
+            <div class="mobile-menu-icon" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a onclick="showPage('home'); toggleMenu();" data-pt="Início" data-en="Home">Início</a></li>
+                <li><a onclick="showPage('menu'); toggleMenu();" data-pt="Carta" data-en="Menu">Carta</a></li>
+                <li><a onclick="showPage('gallery'); toggleMenu();" data-pt="Galeria" data-en="Gallery">Galeria</a></li>
+                <li><a onclick="showPage('about'); toggleMenu();" data-pt="História" data-en="Story">História</a></li>
+                <li><a href="#footer-anchor" onclick="toggleMenu();" style="color: var(--primary)" data-pt="Reserva" data-en="Booking">Reserva</a></li>
+            </ul>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="laruda1.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-inner">
+                <h1 style="font-style: italic;" data-pt="Sabores com <br> Alma." data-en="Flavors with <br> Soul.">Sabores com <br> Alma.</h1>
+                <p style="letter-spacing: 8px; text-transform: uppercase; font-weight: 300; margin-top: 20px;">Cantina Mexicana • Soul Music</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="page-section">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h2 data-pt="Galeria" data-en="Gallery">Galeria</h2>
+                <p style="letter-spacing: 2px; font-weight: 300;" data-pt="EL AMBIENTE & EL SABOR" data-en="VIBE & FLAVOR">EL AMBIENTE & EL SABOR</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="l1.jpg" alt="L1"></div>
+                <div class="gallery-item"><img src="l2.jpg" alt="L2"></div>
+                <div class="gallery-item"><img src="l3.jpg" alt="L3"></div>
+                <div class="gallery-item"><img src="l5.jpg" alt="L5"></div>
+                <div class="gallery-item"><img src="l6.jpg" alt="L6"></div>
+                <div class="gallery-item"><img src="l7.jpg" alt="L7"></div>
+                <div class="gallery-item"><img src="l9.jpg" alt="L9"></div>
+                <div class="gallery-item"><img src="l10.jpg" alt="L10"></div>
+                <div class="gallery-item"><img src="l11.jpg" alt="L11"></div>
+                <div class="gallery-item"><img src="l12.jpg" alt="L12"></div>
+                <div class="gallery-item"><img src="l13.jpg" alt="L13"></div>
+                <div class="gallery-item"><img src="l14.jpg" alt="L14"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="page-section">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h2>CANTINA MEXICANA</h2>
+                <div class="menu-tabs">
+                    <button class="tab-btn active" onclick="showCategory('couvert')">EL COUVERT</button>
+                    <button class="tab-btn" onclick="showCategory('botanas')">LAS BOTANAS</button>
+                    <button class="tab-btn" onclick="showCategory('tacos')">LOS TACOS & LOS CLÁSSICOS</button>
+                    <button class="tab-btn" onclick="showCategory('ensalada')">LA ENSALADA</button>
+                    <button class="tab-btn" onclick="showCategory('postres')">LOS POSTRES</button>
+                    <button class="tab-btn" onclick="showCategory('drinks')">DRINKS</button>
+                </div>
+            </div>
+
+            <div id="couvert" class="cat-content active">
+                <div class="menu-section">
+                    <div class="section-label">El Couvert</div>
+                    <div class="item-list">
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Esquites</span> <span class="item-price">4.5</span></div>
+                            <p class="item-desc" data-pt="Milho grelhado, maionese de chipotle, requeijão, pimento fumado e coentros" data-en="Grilled corn, chipotle mayo, cottage cheese, smoked pepper and cilantro">Milho grelhado, maionese de chipotle, requeijão, pimento fumado e coentros</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="botanas" class="cat-content">
+                <div class="menu-section">
+                    <div class="section-label">Las Botanas</div>
+                    <div class="item-list">
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Guacamole</span> <span class="item-price">7</span></div>
+                            <p class="item-desc" data-pt="Creme fresco de abacate, cebola roxa, tomate, coentros e totopos" data-en="Fresh avocado cream, red onion, tomato, cilantro and totopos">Creme fresco de abacate, cebola roxa, tomate, coentros e totopos</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Tostada de atum</span> <span class="item-price">8</span></div>
+                            <p class="item-desc" data-pt="Atum braseado, maionese de chipotle, abacate, folhas fritas, em tortilla de milho" data-en="Seared tuna, chipotle mayo, avocado, fried leaves, on a corn tortilla">Atum braseado, maionese de chipotle, abacate, folhas fritas, em tortilla de milho</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Tostada de robalo</span> <span class="item-price">9</span></div>
+                            <p class="item-desc" data-pt="Ceviche de robalo, maracujá, abacate, cebola roxa, coentros, em tortilla de milho" data-en="Sea bass ceviche, passion fruit, avocado, red onion, cilantro, on a corn tortilla">Ceviche de robalo, maracujá, abacate, cebola roxa, coentros, em tortilla de milho</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Quesadilla al pastor</span> <span class="item-price">9</span></div>
+                            <p class="item-desc" data-pt="Tortilha de milho recheada com cachaça de porco “Al Pastor”, queijo fundido" data-en="Corn tortilla stuffed with “Al Pastor” pork, melted cheese">Tortilha de milho recheada com cachaça de porco “Al Pastor”, queijo fundido</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Chilaquiles con tinga</span> <span class="item-price">10</span></div>
+                            <p class="item-desc" data-pt="Frango tinga, queijo gratinado, ovo frito, crumble de chouriço, chili, sésamo" data-en="Tinga chicken, au gratin cheese, fried egg, chorizo crumble, chili, sesame">Frango tinga, queijo gratinado, ovo frito, crumble de chouriço, chili, sésamo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tacos" class="cat-content">
+                <div class="menu-section">
+                    <div class="section-label">Los Tacos & Los Clássicos</div>
+                    <div class="item-list">
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Cauliflower crujiente</span> <span class="item-price">8</span></div>
+                            <p class="item-desc" data-pt="Couve-flor panada, couve roxa marinada, maionese de abacate e lima" data-en="Breaded cauliflower, marinated red cabbage, avocado mayo and lima">Couve-flor panada, couve roxa marinada, maionese de abacate e lima</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Pollo tinga</span> <span class="item-price">8.5</span></div>
+                            <p class="item-desc" data-pt="Frango tinga, creme fraiche, chilli, sésamo" data-en="Tinga chicken, creme fraiche, chilli, sesame">Frango tinga, creme fraiche, chilli, sésamo</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Costilla de cerdo</span> <span class="item-price">9</span></div>
+                            <p class="item-desc" data-pt="Costela de porco assada, molho BBQ, abacaxi, pickles de pepino" data-en="Roasted pork rib, BBQ sauce, pineapple, cucumber pickles">Costela de porco assada, molho BBQ, abacaxi, pickles de pepino</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Rib Eye (Vazia)</span> <span class="item-price">9.5</span></div>
+                            <p class="item-desc" data-pt="Bife grelhado na chapa, “salsa roja”, “salsa macha”, abacate" data-en="Grilled steak, “salsa roja”, “salsa macha”, avocado">Bife grelhado na chapa, “salsa roja”, “salsa macha”, abacate</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Camarón al chipotle</span> <span class="item-price">9.5</span></div>
+                            <p class="item-desc" data-pt="Camarão em chipotle adobado, salsa verde de abacate" data-en="Shrimp in chipotle adobo, green avocado salsa">Camarão em chipotle adobado, salsa verde de abacate</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Tacos de birria</span> <span class="item-price">16</span></div>
+                            <p class="item-desc" data-pt="Tortilha recheada com aba e bochecha de novilho, cebola, queijo" data-en="Tortilla stuffed with beef flank and cheek, onion, cheese">Tortilha recheada com aba e bochecha de novilho, cebola, queijo</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Quesadillas de camarón</span> <span class="item-price">18.5</span></div>
+                            <p class="item-desc" data-pt="Camarão com alho e pimentos, queijo, coentros" data-en="Shrimp with garlic and peppers, cheese, cilantro">Camarão com alho e pimentos, queijo, coentros</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Pernil pibil</span> <span class="item-price">29.5</span></div>
+                            <p class="item-desc" data-pt="Pernil de porco assado lentamente, servido com guacamole, pico de gallo" data-en="Slow-roasted pork shank, served with guacamole, pico de gallo">Pernil de porco assado lentamente, servido com guacamole, pico de gallo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ensalada" class="cat-content">
+                <div class="menu-section">
+                    <div class="section-label">La Ensalada</div>
+                    <div class="item-list">
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Ensalada de camarón</span> <span class="item-price">13</span></div>
+                            <p class="item-desc" data-pt="Mistura de alfaces com camarão, manga, cebola roxa" data-en="Mixed greens with shrimp, mango, red onion">Mistura de alfaces com camarão, manga, cebola roxa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="postres" class="cat-content">
+                <div class="menu-section">
+                    <div class="section-label">Los Postres</div>
+                    <div class="item-list">
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Tarta de queso</span> <span class="item-price">6</span></div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Torta três leches de chocolate</span> <span class="item-price">6</span></div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-top"><span class="item-name">Churros caseros con dulce de leche</span> <span class="item-price">6</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="drinks" class="cat-content">
+                <div class="menu-section">
+                    <div class="section-label">Cócteles</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Mezcalita</span> <span class="item-price">9.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Qué chingón</span> <span class="item-price">8.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Poca madre</span> <span class="item-price">9.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Guadalajarita mule</span> <span class="item-price">9.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Paloma</span> <span class="item-price">9.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Michelada</span> <span class="item-price">4</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Mocktails</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Virgin mojito</span> <span class="item-price">4</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Cooler</span> <span class="item-price">5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Pepino</span> <span class="item-price">5</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Margaritas</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">La Chachacha lime</span> <span class="item-price">8</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Mango lime</span> <span class="item-price">8.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Maracujá spicy</span> <span class="item-price">8.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Morango strawberry</span> <span class="item-price">8</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Cervezas</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Superbock</span> <span class="item-price">2 / 4</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Superbock 0.0%</span> <span class="item-price">2.5 / 4.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Corona/Pacífico/Modelo/Desperados</span> <span class="item-price">4</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Vinos</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Malbec (AR)</span> <span class="item-price">4.5 / 23</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Hasso</span> <span class="item-price">4</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Dão & Fortaleza</span> <span class="item-price">4.5 / 20</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Alvarinho</span> <span class="item-price">4.5 / 20</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Sangria</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Branca / Tinta</span> <span class="item-price">4.5 / 16</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Maracujá</span> <span class="item-price">6.5 / 18</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Cafetaria</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Espresso / Descafeinado</span> <span class="item-price">1.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Cappuccino</span> <span class="item-price">2.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Chá</span> <span class="item-price">2</span></div></div>
+                    </div>
+                </div>
+                <div class="menu-section">
+                    <div class="section-label">Outros</div>
+                    <div class="item-list">
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Soft drinks</span> <span class="item-price">2.5</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Detox / Lemonade</span> <span class="item-price">4</span></div></div>
+                        <div class="menu-item"><div class="item-top"><span class="item-name">Água / Água das pedras</span> <span class="item-price">2</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="page-section">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h2 data-pt="La Historia" data-en="Our Story">La Historia</h2>
+            </div>
+            
+            <div class="gallery-item" style="width: 100%; height: 500px; margin-bottom: 50px;">
+                <img src="l15.jpg" alt="La Ruda LX Factory Atmosphere">
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.25rem; margin-bottom: 30px; font-weight: 300;" data-pt="No coração do LX Factory, La Ruda surge como um novo capítulo num dos espaços mais criativos de Lisboa. Aberta em março de 2026, traz uma abordagem mais autoral e contemporânea à experiência de cantina — onde o ambiente, a comida e o ritmo se encontram." data-en="In the heart of LX Factory, La Ruda emerges as a new chapter in one of Lisbon's most creative spaces. Opening in March 2026, it brings a more authorial and contemporary approach to the cantina experience — where atmosphere, food, and rhythm meet.">
+                    No coração do LX Factory, La Ruda surge como um novo capítulo num dos espaços mais criativos de Lisboa. Aberta em março de 2026, traz uma abordagem mais autoral e contemporânea à experiência de cantina — onde o ambiente, a comida e o ritmo se encontram.
+                </p>
+                <p style="font-size: 1.25rem; margin-bottom: 30px; font-weight: 300;" data-pt="Inspirada pelas vibrantes cantinas da Cidade do México e pelos ritmos suaves do Soul, La Ruda constrói a sua identidade nos detalhes: o nixtamal é moído em casa, as salsas são feitas de raiz e cada prato é pensado para partilha. Aqui, a música não é pano de fundo — dita o tempo da noite." data-en="Inspired by the vibrant cantinas of Mexico City and the smooth rhythms of Soul, La Ruda builds its identity on details: nixtamal is ground in-house, salsas are made from scratch, and each dish is designed for sharing. Here, music isn't background noise — it sets the tempo of the night.">
+                    Inspirada pelas vibrantes cantinas da Cidade do México e pelos ritmos suaves do Soul, La Ruda constrói a sua identidade nos detalhes: o nixtamal é moído em casa, as salsas são feitas de raiz e cada prato é pensado para partilha. Aqui, a música não é pano de fundo — dita o tempo da noite.
+                </p>
+                <p style="font-size: 1.25rem; margin-bottom: 60px; font-weight: 300;" data-pt="Com uma carta curta, centrada em tacos, pratos de mesa e cocktails de tequila e mezcal, o espaço convida a ficar, a provar e a repetir. Mais do que um restaurante, La Ruda é um ponto de encontro — onde Lisboa desacelera e a noite acontece naturalmente." data-en="With a focused menu of tacos, table dishes, and tequila and mezcal cocktails, the space invites you to stay, taste, and repeat. More than a restaurant, La Ruda is a meeting point — where Lisbon slows down and the night happens naturally.">
+                    Com uma carta curta, centrada em tacos, pratos de mesa e cocktails de tequila e mezcal, o espaço convida a ficar, a provar e a repetir. Mais do que um restaurante, La Ruda é um ponto de encontro — onde Lisboa desacelera e a noite acontece naturalmente.
+                </p>
+                
+                <h3 style="font-family: 'DM Serif Display'; font-size: 3.5rem; color: var(--primary); text-transform: uppercase; letter-spacing: 5px; line-height: 1;" data-pt="A MESA ESTÁ PRONTA." data-en="THE TABLE IS READY.">
+                    A MESA ESTÁ PRONTA.
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-anchor"></div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <img src="laruda-logo.jpg" alt="La Ruda Logo">
+                </div>
+                <p style="font-weight: 300; opacity: 0.8; max-width: 300px;" data-pt="Cantina Mexicana com alma Soul no coração industrial de Lisboa. Sabores feitos de raiz para momentos de partilha." data-en="Mexican Cantina with Soul at the industrial heart of Lisbon. Flavors made from scratch for moments of sharing.">
+                    Cantina Mexicana com alma Soul no coração industrial de Lisboa. Sabores feitos de raiz para momentos de partilha.
+                </p>
+            </div>
+            
+            <div class="footer-contact">
+                <h4 class="footer-title" data-pt="Encontra-nos" data-en="Find Us">Encontra-nos</h4>
+                <a href="https://maps.app.goo.gl/cNmM2ZDLHXrWrotKA" target="_blank" class="footer-link">
+                    R. Rodrigues de Faria 103,<br>1300-501 Lisboa, Portugal
+                </a>
+                <p class="footer-link" style="margin-top: 15px; font-weight: 700; font-size: 1.2rem; color: var(--primary);">+351 926 396 317</p>
+            </div>
+
+            <div class="footer-social">
+                <h4 class="footer-title" data-pt="Segue o Ritmo" data-en="Follow the Rhythm">Segue o Ritmo</h4>
+                <a href="https://www.instagram.com/laruda.lx" target="_blank" class="footer-link">Instagram</a>
+                <a href="https://www.facebook.com/mex.factory/" target="_blank" class="footer-link">Facebook</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>© 2026 LA RUDA CANTINA</span>
+            <span>LX FACTORY, LISBOA</span>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav-links');
+            if(window.innerWidth <= 850) {
+                nav.classList.toggle('active');
+            }
+        }
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');window.scrollTo(0, 0);
+        }
+        function showCategory(catId) {
+            document.querySelectorAll('.cat-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(catId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function setLang(lang) {
+            document.querySelectorAll('[data-pt]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + lang);
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>            align-items: center;
+            background: rgba(242, 233, 217, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(99, 61, 53, 0.1);
+        }
+        .logo-container img {
+            height: 60px;
+            width: auto;
+            cursor: pointer;
+            display: block;
+        }
+        .nav-right { display: flex; align-items: center; gap: 35px; }
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a { 
+            font-size: 0.8rem; 
+            letter-spacing: 2px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--secondary);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .lang-switch { display: flex; gap: 10px; border-left: 1px solid rgba(99, 61, 53, 0.2); padding-left: 20px; }
+        .lang-btn { background: none; border: none; font-family: 'Outfit'; font-weight: 700; cursor: pointer; color: var(--secondary); opacity: 0.4; font-size: 0.7rem; }
+        .lang-btn.active { opacity: 1; color: var(--primary); }
+
         /* --- HERO --- */
         .hero { 
             height: 100vh; 
