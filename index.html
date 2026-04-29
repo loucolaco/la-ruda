@@ -13,7 +13,6 @@
             --secondary: #633D35;
             --bg-cream: #F2E9D9;
             --white: #FFFFFF;
-            --transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
@@ -63,18 +62,13 @@
         .lang-btn { background: none; border: none; font-family: 'Outfit'; font-weight: 700; cursor: pointer; color: var(--secondary); opacity: 0.4; font-size: 0.7rem; }
         .lang-btn.active { opacity: 1; color: var(--primary); }
 
-        /* Estilo do botão Hamburguer */
         .menu-toggle {
             display: none;
             flex-direction: column;
             gap: 5px;
             cursor: pointer;
         }
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: var(--secondary);
-        }
+        .menu-toggle span { width: 25px; height: 3px; background: var(--secondary); }
 
         /* --- HERO --- */
         .hero { 
@@ -150,48 +144,13 @@
         .gallery-item:hover img { transform: scale(1.05); }
 
         /* --- FOOTER --- */
-        .footer {
-            background: var(--secondary);
-            color: var(--bg-cream);
-            padding: 80px 40px;
-            margin-top: 100px;
-        }
-        .footer-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 60px;
-        }
+        .footer { background: var(--secondary); color: var(--bg-cream); padding: 80px 40px; margin-top: 100px; }
+        .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; }
         .footer-logo img { height: 80px; margin-bottom: 20px; }
-        .footer-title { 
-            font-family: 'DM Serif Display', serif; 
-            font-size: 1.5rem; 
-            color: var(--primary); 
-            margin-bottom: 20px; 
-            text-transform: uppercase;
-        }
-        .footer-link {
-            color: var(--bg-cream);
-            text-decoration: none;
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 300;
-            transition: 0.3s;
-        }
+        .footer-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 20px; text-transform: uppercase; }
+        .footer-link { color: var(--bg-cream); text-decoration: none; display: block; margin-bottom: 10px; font-weight: 300; transition: 0.3s; }
         .footer-link:hover { color: var(--primary); }
-        .footer-bottom {
-            max-width: 1100px;
-            margin: 60px auto 0;
-            padding-top: 30px;
-            border-top: 1px solid rgba(242, 233, 217, 0.1);
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            opacity: 0.6;
-        }
+        .footer-bottom { max-width: 1100px; margin: 60px auto 0; padding-top: 30px; border-top: 1px solid rgba(242, 233, 217, 0.1); display: flex; justify-content: space-between; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; }
 
         .page-section { display: none; min-height: 100vh; animation: softIn 1s ease; }
         .page-section.active { display: block; }
@@ -199,23 +158,19 @@
 
         /* --- MEDIA QUERIES --- */
         @media (max-width: 850px) {
+            .navbar { padding: 15px 20px; }
             .menu-toggle { display: flex; }
             .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%; left: 0; width: 100%;
-                background: var(--bg-cream);
-                padding: 20px;
-                gap: 15px;
-                text-align: center;
-                border-bottom: 1px solid var(--primary);
+                display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; width: 100%; background: var(--bg-cream);
+                padding: 30px; gap: 20px; text-align: center; border-bottom: 1px solid var(--primary);
             }
             .nav-links.active { display: flex; }
-            .menu-section { grid-template-columns: 1fr; }
-            .item-list { grid-template-columns: 1fr; }
+            .menu-section { grid-template-columns: 1fr; padding-top: 20px; }
+            .item-list { grid-template-columns: 1fr; gap: 25px; }
             .footer-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
             .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .about-content { grid-template-columns: 1fr !图1fr; }
         }
     </style>
 </head>
@@ -252,7 +207,7 @@
             </video>
             <div class="hero-overlay"></div>
             <div class="hero-inner">
-                <h1 style="font-style: italic;" data-pt="Sabores com <br> Alma." data-en="Flavors with <br> Soul.">Sabores com <br> Alma.</h1>
+                <h1 style="font-style: italic;" data-pt="A mesa <br> está pronta." data-en="The table <br> is ready.">A mesa <br> está pronta.</h1>
                 <p style="letter-spacing: 8px; text-transform: uppercase; font-weight: 300; margin-top: 20px;">Cantina Mexicana • Soul Music</p>
             </div>
         </div>
@@ -415,63 +370,6 @@
                         <div class="menu-item"><div class="item-top"><span class="item-name">Michelada</span> <span class="item-price">4</span></div></div>
                     </div>
                 </div>
-                <div class="menu-section">
-                    <div class="section-label">Mocktails</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Virgin mojito</span> <span class="item-price">4</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Cooler</span> <span class="item-price">5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Pepino</span> <span class="item-price">5</span></div></div>
-                    </div>
-                </div>
-                <div class="menu-section">
-                    <div class="section-label">Margaritas</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">La Chachacha lime</span> <span class="item-price">8</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Mango lime</span> <span class="item-price">8.5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Maracujá spicy</span> <span class="item-price">8.5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Morango strawberry</span> <span class="item-price">8</span></div></div>
-                    </div>
-                </div>
-                <div class="menu-section">
-                    <div class="section-label">Cervezas</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Superbock</span> <span class="item-price">2 / 4</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Superbock 0.0%</span> <span class="item-price">2.5 / 4.5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Corona/Pacífico/Modelo/Desperados</span> <span class="item-price">4</span></div></div>
-                    </div>
-                </div>
-                <div class="menu-section">
-                    <div class="section-label">Vinos</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Malbec (AR)</span> <span class="item-price">4.5 / 23</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Hasso</span> <span class="item-price">4</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Dão & Fortaleza</span> <span class="item-price">4.5 / 20</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Alvarinho</span> <span class="item-price">4.5 / 20</span></div></div>
-                    </div>
-                </div>
-                <div class="menu-section">
-                    <div class="section-label">Sangria</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Branca / Tinta</span> <span class="item-price">4.5 / 16</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Maracujá</span> <span class="item-price">6.5 / 18</span></div></div>
-                    </div>
-                </div>
-                <div class="menu-section">
-                    <div class="section-label">Cafetaria</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Espresso / Descafeinado</span> <span class="item-price">1.5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Cappuccino</span> <span class="item-price">2.5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Chá</span> <span class="item-price">2</span></div></div>
-                    </div>
-                </div>
-                <div class="menu-section">
-                    <div class="section-label">Outros</div>
-                    <div class="item-list">
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Soft drinks</span> <span class="item-price">2.5</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Detox / Lemonade</span> <span class="item-price">4</span></div></div>
-                        <div class="menu-item"><div class="item-top"><span class="item-name">Água / Água das pedras</span> <span class="item-price">2</span></div></div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -482,7 +380,7 @@
                 <h2 data-pt="La Historia" data-en="Our Story">La Historia</h2>
             </div>
             
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;" class="about-content">
                 <div>
                     <p style="font-size: 1.1rem; margin-bottom: 30px;" data-pt="A La Ruda não é apenas uma cantina; é uma celebração da cultura vibrante do México fundida com o espírito criativo da LX Factory. O nosso nome vem da 'Ruda' (arruda), uma planta mística usada em rituais de proteção e cura, simbolizando a alma que colocamos em cada prato." data-en="La Ruda is not just a canteen; it is a celebration of Mexico's vibrant culture fused with the creative spirit of LX Factory. Our name comes from 'Ruda' (rue), a mystical plant used in protection and healing rituals, symbolizing the soul we put into every dish.">A La Ruda não é apenas uma cantina; é uma celebração da cultura vibrante do México fundida com o espírito criativo da LX Factory. O nosso nome vem da 'Ruda' (arruda), uma planta mística usada em rituais de proteção e cura, simbolizando a alma que colocamos em cada prato.</p>
                     <p style="font-size: 1.1rem;" data-pt="Aqui, os tacos tradicionais encontram novos ritmos, acompanhados por uma seleção cuidada de Soul Music e Margaritas artesanais. É um espaço de partilha, onde o picante da comida se mistura com o calor da hospitalidade." data-en="Here, traditional tacos meet new rhythms, accompanied by a curated selection of Soul Music and artisanal Margaritas. It is a space for sharing, where the spiciness of the food blends with the warmth of hospitality.">Aqui, os tacos tradicionais encontram novos ritmos, acompanhados por uma seleção cuidada de Soul Music e Margaritas artesanais. É um espaço de partilha, onde o picante da comida se mistura com o calor da hospitalidade.</p>
