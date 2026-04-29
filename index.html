@@ -170,7 +170,15 @@
             .item-list { grid-template-columns: 1fr; gap: 25px; }
             .footer-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
             .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
-            .about-content { grid-template-columns: 1fr !图1fr; }
+            
+            /* Correção do layout da História no Mobile */
+            .about-content { 
+                grid-template-columns: 1fr !important; 
+                gap: 30px !important; 
+            }
+            .about-image {
+                height: 350px !important;
+            }
         }
     </style>
 </head>
@@ -207,7 +215,7 @@
             </video>
             <div class="hero-overlay"></div>
             <div class="hero-inner">
-                <h1 style="font-style: italic;" data-pt="A mesa <br> está pronta." data-en="The table <br> is ready.">A mesa <br> está pronta.</h1>
+                <h1 style="font-style: italic;" data-pt="Sabores com <br> Alma." data-en="Flavors with <br> Soul.">Sabores com <br> Alma.</h1>
                 <p style="letter-spacing: 8px; text-transform: uppercase; font-weight: 300; margin-top: 20px;">Cantina Mexicana • Soul Music</p>
             </div>
         </div>
@@ -382,10 +390,11 @@
             
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;" class="about-content">
                 <div>
-                    <p style="font-size: 1.1rem; margin-bottom: 30px;" data-pt="A La Ruda não é apenas uma cantina; é uma celebração da cultura vibrante do México fundida com o espírito criativo da LX Factory. O nosso nome vem da 'Ruda' (arruda), uma planta mística usada em rituais de proteção e cura, simbolizando a alma que colocamos em cada prato." data-en="La Ruda is not just a canteen; it is a celebration of Mexico's vibrant culture fused with the creative spirit of LX Factory. Our name comes from 'Ruda' (rue), a mystical plant used in protection and healing rituals, symbolizing the soul we put into every dish.">A La Ruda não é apenas uma cantina; é uma celebração da cultura vibrante do México fundida com o espírito criativo da LX Factory. O nosso nome vem da 'Ruda' (arruda), uma planta mística usada em rituais de proteção e cura, simbolizando a alma que colocamos em cada prato.</p>
-                    <p style="font-size: 1.1rem;" data-pt="Aqui, os tacos tradicionais encontram novos ritmos, acompanhados por uma seleção cuidada de Soul Music e Margaritas artesanais. É um espaço de partilha, onde o picante da comida se mistura com o calor da hospitalidade." data-en="Here, traditional tacos meet new rhythms, accompanied by a curated selection of Soul Music and artisanal Margaritas. It is a space for sharing, where the spiciness of the food blends with the warmth of hospitality.">Aqui, os tacos tradicionais encontram novos ritmos, acompanhados por uma seleção cuidada de Soul Music e Margaritas artesanais. É um espaço de partilha, onde o picante da comida se mistura com o calor da hospitalidade.</p>
+                    <p style="font-size: 1.1rem; margin-bottom: 25px;" data-pt="A La Ruda não é apenas uma cantina; é uma celebração da cultura vibrante do México fundida com o espírito criativo da LX Factory. O nosso nome vem da 'Ruda' (arruda), uma planta mística usada em rituais de proteção e cura, simbolizando a alma que colocamos em cada prato." data-en="La Ruda is not just a canteen; it is a celebration of Mexico's vibrant culture fused with the creative spirit of LX Factory. Our name comes from 'Ruda' (rue), a mystical plant used in protection and healing rituals, symbolizing the soul we put into every dish.">A La Ruda não é apenas uma cantina; é uma celebração da cultura vibrante do México fundida com o espírito criativo da LX Factory. O nosso nome vem da 'Ruda' (arruda), uma planta mística usada em rituais de proteção e cura, simbolizando a alma que colocamos em cada prato.</p>
+                    <p style="font-size: 1.1rem; margin-bottom: 25px;" data-pt="Aqui, os tacos tradicionais encontram novos ritmos, acompanhados por uma seleção cuidada de Soul Music e Margaritas artesanais. É um espaço de partilha, onde o picante da comida se mistura com o calor da hospitalidade." data-en="Here, traditional tacos meet new rhythms, accompanied by a curated selection of Soul Music and artisanal Margaritas. It is a space for sharing, where the spiciness of the food blends with the warmth of hospitality.">Aqui, os tacos tradicionais encontram novos ritmos, acompanhados por uma seleção cuidada de Soul Music e Margaritas artesanais. É um espaço de partilha, onde o picante da comida se mistura com o calor da hospitalidade.</p>
+                    <p style="font-size: 1.5rem; font-family: 'DM Serif Display', serif; color: var(--primary); font-style: italic;" data-pt="A mesa está pronta." data-en="The table is ready.">A mesa está pronta.</p>
                 </div>
-                <div class="gallery-item" style="height: 500px;">
+                <div class="gallery-item about-image" style="height: 500px;">
                     <img src="l15.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
             </div>
